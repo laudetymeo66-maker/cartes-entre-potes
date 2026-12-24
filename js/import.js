@@ -46,6 +46,23 @@ function mergePhotos(o,entries){
  }
  return count
 }
+const publicPhotos=new Map()
+function addCatalogue(data){
+ const entries=[]
+ for(const [number,name,edition,file] of catalogue){
+ const source='public-'+number
+ if(file)publicPhotos.set(source,'photos/'+encodeURIComponent(file))
+ const existing=data.cards.find(c=>c.source===source)
+ if(existing){
+ existing.name=name
+ existing.edition=edition
+ }else if(!data.cards.some(c=>c.name===name&&c.edition===edition)){
+ entries.push({name,edition,source,photo:placeholder})
+ }
+ }
+ mergePhotos(data,entries)
+ return data
+}
 async function boot(saved){
  s=saved||initial()
  if(!s.cleaned||s.cards.some(c=>cardTitle(c.name)!==c.name))await save(cleanTitles(s.cleaned?s:removeDefaults(s)))
@@ -64,6 +81,7 @@ async function boot(saved){
  await save(s)
  }
  }
+ if(location.protocol!=='file:')s=await save(addCatalogue(s))
  render()
 }
 document.addEventListener('change',async e=>{

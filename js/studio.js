@@ -10,6 +10,10 @@ document.addEventListener('input',e=>{
  const t=e.target
  if(t.closest('.tools')&&$('#results')){filter[t.id]=t.value;results()}
 })
+function restoreCatalogue(v){
+ cleanTitles(removeDefaults(v))
+ return location.protocol==='file:'?v:addCatalogue(v)
+}
 function validate(v){
  const str=(t,n)=>typeof t==='string'&&t.trim()&&t.length<=n
  const pics=[placeholder,...editions.map((_,i)=>portrait(i))]
@@ -38,7 +42,7 @@ document.addEventListener('change',async e=>{
  try{
  const owner=account
  const v=JSON.parse(await f.text());if(!owner||owner!==account)return;validate(v)
- if(confirm('Remplacer les cartes et la progression de ce compte par cette sauvegarde de '+v.cards.length+' cartes ?'))await commit(o=>Object.assign(o,cleanTitles(removeDefaults(v)),{localBatch:2}),'Sauvegarde restaurée')
+ if(confirm('Remplacer les cartes et la progression de ce compte par cette sauvegarde de '+v.cards.length+' cartes ?'))await commit(o=>Object.assign(o,restoreCatalogue(v),{localBatch:2}),'Sauvegarde restaurée')
  }catch{alert('Sauvegarde invalide. Données conservées.')}
  t.value=''
  }

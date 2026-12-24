@@ -77,7 +77,7 @@ openDB.onsuccess=()=>{
 function frame(c){
  return `<article class="card e${c.edition}" style="--c:${colors[c.edition]}">
  <div class="rim"><div class="meta"><b>ϟ MSTA</b><span>${num(c.id)}</span></div>
- <div class="photo"><img draggable="false" alt="" src="${c.photo}" style="object-position:${c.x}% ${c.y}%;transform-origin:${c.x}% ${c.y}%;transform:scale(${c.z})"></div>
+ <div class="photo"><img draggable="false" alt="" src="${publicPhotos.get(c.source)||c.photo}" style="object-position:${c.x}% ${c.y}%;transform-origin:${c.x}% ${c.y}%;transform:scale(${c.z})"></div>
  <div class="info"><small>✦ ${editions[c.edition]}${c.first==='À préciser'?'':' · '+esc(c.first)}</small><strong style="font-size:${Math.min(10,159/c.name.length)}cqw">${esc(c.name)}</strong><footer>${esc(collection(c.col))} <b>${'★'.repeat(ranks.indexOf(c.edition)+1)}</b></footer></div></div></article>`
 }
 function tile(c){
