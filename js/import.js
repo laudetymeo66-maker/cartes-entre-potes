@@ -51,7 +51,7 @@ function addCatalogue(data){
  const entries=[]
  for(const [number,name,edition,file] of catalogue){
  const source='public-'+number
- if(file)publicPhotos.set(source,'photos/'+encodeURIComponent(file))
+ if(file)publicPhotos.set(source,'images-public/'+encodeURIComponent(file))
  const existing=data.cards.find(c=>c.source===source)
  if(existing){
  existing.name=name

@@ -10,7 +10,7 @@ IndexedDB conserve les créations dans ton profil de navigateur. Les comptes sé
 
 ## GitHub Pages
 
-Place index.html, css, js et photos à la racine du site. Aucun processus de compilation. Ne joins aucune sauvegarde. À la connexion sur le site hébergé, js/catalogue.js complète le compte local. Chaque ligne contient un numéro permanent, le nom, l’édition et éventuellement un quatrième champ avec le nom exact du fichier dans photos/ (par exemple [1, "Nom", 0, "001.jpg"]). Ne place dans photos/ que des images autorisées à la diffusion publique. Sans fichier déclaré, la carte affiche l’éclair. Chaque origine dispose de son propre stockage. Pour changer d’appareil ou passer du fichier local à Pages, exporte puis importe sur la destination. Privilégie une origine dédiée, car des sites sur le même domaine peuvent partager IndexedDB.
+Place index.html, css, js et images-public à la racine du site. Aucun processus de compilation. Ne joins aucune sauvegarde. À la connexion sur le site hébergé, js/catalogue.js complète le compte local. Chaque ligne contient un numéro permanent, le nom, l’édition et éventuellement un quatrième champ avec le nom exact du fichier dans images-public/ (par exemple [1, "Nom", 0, "001.jpg"]). Ne place dans images-public/ que des images autorisées à la diffusion publique. Sans fichier déclaré, la carte affiche l’éclair. Chaque origine dispose de son propre stockage. Pour changer d’appareil ou passer du fichier local à Pages, exporte puis importe sur la destination. Privilégie une origine dédiée, car des sites sur le même domaine peuvent partager IndexedDB.
 
 ## Tests
 
